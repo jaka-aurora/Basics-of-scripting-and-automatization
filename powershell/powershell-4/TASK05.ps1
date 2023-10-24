@@ -15,7 +15,6 @@ if (Test-Path $foldername -PathType Container) {
         if ($files.Count -gt 0) {
             $filePath = Join-Path $foldername "files.txt"
     
-            # Write the file names to the 'files.txt' file
             $fileNames = $files.Name
             $fileNames | Out-File -FilePath $filePath
     
