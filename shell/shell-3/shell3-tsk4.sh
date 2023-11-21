@@ -1,12 +1,20 @@
 #!/bin/bash
 
 count_objects() {
-    local countval=$( ls -1 "$dir" | wc -l )
-    echo "Number of objects in ${dir} is: ${countval}"
+    for path in "$@"
+    do
+        if [ -d "$path" ]
+        then
+            local countval=$( ls -1 "$path" | wc -l )
+            echo "Number of objects in ${path} directory is: ${countval}"
+        else
+            echo "${path} is something else. Choose a path to a directory."
+        fi
+    done
 }
 
 declare -a DIRS
-while read -p "Enter path (write exit to leave): " dir
+while read -p "Enter path to a directory (write exit to leave): " dir
 do
     if [[ "$dir" == 'exit' ]]
     then
@@ -15,20 +23,5 @@ do
     fi
         DIRS+=("$dir")
 done
-for dir in "${DIRS[@]}"
-do
-    if [ -e "$dir" ]
-    then
-        if [ -d "$dir" ]
-        then
-            count_objects "$dir"
-        elif [ -f "$dir" ]
-        then
-            echo "${dir} is a file. Choose a path to directory."
-        else
-            echo "${dir} is something else. Choose a path to directory."
-        fi
-    else
-        echo "${dir} doesn't exist."
-    fi
-done
+
+count_objects "${DIRS[@]}"
